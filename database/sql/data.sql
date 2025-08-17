@@ -1,0 +1,52 @@
+
+INSERT INTO locations (location_code, name, country, city) VALUES
+('SAW', 'Sabiha Gökçen Airport', 'Turkey', 'Istanbul'),
+('IST', 'Istanbul Airport', 'Turkey', 'Istanbul'),
+('ESB', 'Esenboğa Airport', 'Turkey', 'Ankara'),
+('ADB', 'Adnan Menderes Airport', 'Turkey', 'Izmir'),
+('AYT', 'Antalya Airport', 'Turkey', 'Antalya'),
+('LHR', 'Heathrow Airport', 'United Kingdom', 'London'),
+('CDG', 'Charles de Gaulle Airport', 'France', 'Paris'),
+('FRA', 'Frankfurt Airport', 'Germany', 'Frankfurt'),
+('JFK', 'John F. Kennedy International Airport', 'United States', 'New York'),
+('DXB', 'Dubai International Airport', 'United Arab Emirates', 'Dubai'),
+('CCIST', 'Istanbul City Center', 'Turkey', 'Istanbul'),
+('CCANK', 'Ankara City Center', 'Turkey', 'Ankara'),
+('CCIZM', 'Izmir City Center', 'Turkey', 'Izmir'),
+('TAKSM', 'Taksim Square', 'Turkey', 'Istanbul'),
+('KADKY', 'Kadıköy District', 'Turkey', 'Istanbul'),
+('CCLON', 'London City Center', 'United Kingdom', 'London'),
+('CCPAR', 'Paris City Center', 'France', 'Paris');
+
+INSERT INTO transportations (origin_location_code, destination_location_code, transportation_type, operating_days) VALUES
+('SAW', 'IST', 'FLIGHT', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('IST', 'SAW', 'FLIGHT', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('IST', 'ESB', 'FLIGHT', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('ESB', 'IST', 'FLIGHT', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('IST', 'ADB', 'FLIGHT', ARRAY[1, 3, 5, 7]),         
+('ADB', 'IST', 'FLIGHT', ARRAY[1, 3, 5, 7]),         
+('IST', 'LHR', 'FLIGHT', ARRAY[2, 3, 7]),            
+('LHR', 'IST', 'FLIGHT', ARRAY[2, 3, 7]),            
+('IST', 'CDG', 'FLIGHT', ARRAY[1, 4, 6]),            
+('CDG', 'IST', 'FLIGHT', ARRAY[1, 4, 6]),    
+
+('SAW', 'CCIST', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('CCIST', 'SAW', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('IST', 'CCIST', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('CCIST', 'IST', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('CCIST', 'TAKSM', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('TAKSM', 'CCIST', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('CCIST', 'KADKY', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('KADKY', 'CCIST', 'SUBWAY', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+
+('CCIST', 'CCANK', 'BUS', ARRAY[2, 3, 5]),             
+('CCANK', 'CCIST', 'BUS', ARRAY[2, 3, 5]),             
+('CCIST', 'CCIZM', 'BUS', ARRAY[1, 4, 6, 7]),          
+('CCIZM', 'CCIST', 'BUS', ARRAY[1, 4, 6, 7]),    
+
+('TAKSM', 'KADKY', 'UBER', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('KADKY', 'TAKSM', 'UBER', ARRAY[1, 2, 3, 4, 5, 6, 7]),
+('SAW', 'TAKSM', 'UBER', ARRAY[1, 2, 3, 4, 5, 6, 7]), 
+('TAKSM', 'SAW', 'UBER', ARRAY[1, 2, 3, 4, 5, 6, 7]), 
+('IST', 'CCIST', 'UBER', ARRAY[1, 2, 3, 4, 5, 6, 7]), 
+('CCIST', 'IST', 'UBER', ARRAY[1, 2, 3, 4, 5, 6, 7]); 
