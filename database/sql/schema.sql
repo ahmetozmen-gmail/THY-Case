@@ -13,6 +13,7 @@ CREATE TABLE locations (
 CREATE TYPE transportation_type AS ENUM ('FLIGHT', 'BUS', 'SUBWAY', 'UBER');
 
 CREATE TABLE transportations (
+    id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     origin_location_code VARCHAR(10) NOT NULL,
     destination_location_code VARCHAR(10) NOT NULL,
     transportation_type transportation_type NOT NULL,

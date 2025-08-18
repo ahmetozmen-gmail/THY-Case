@@ -3,8 +3,6 @@ import {
   Box,
   Typography,
   Button,
-  Card,
-  CardContent,
   FormControl,
   InputLabel,
   Select,
@@ -13,7 +11,6 @@ import {
   Chip,
   Alert,
   CircularProgress,
-  Divider,
   Paper,
   List,
   ListItem,
@@ -81,19 +78,6 @@ const RoutesPage = () => {
   const getDayOfWeek = (dateString) => {
     const date = new Date(dateString);
     return date.getDay(); // 0 = Sunday, 1 = Monday, etc.
-  };
-
-  const convertToOurDayFormat = (dayOfWeek) => {
-    // Convert JavaScript day (0=Sunday) to our format (1=Monday, 7=Sunday)
-    return dayOfWeek === 0 ? 7 : dayOfWeek;
-  };
-
-  const isTransportationAvailable = (transportation, date) => {
-    if (!date) return true; // If no date specified, show all
-    
-    const dayOfWeek = getDayOfWeek(date);
-    const ourDayFormat = convertToOurDayFormat(dayOfWeek);
-    return transportation.operating_days.includes(ourDayFormat);
   };
 
   const handleSearch = () => {
@@ -239,17 +223,14 @@ const RoutesPage = () => {
         </Button>
       </Paper>
 
-      {/* Error Display */}
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>
           {error}
         </Alert>
       )}
 
-      {/* Availability Info */}
       {renderAvailabilityInfo()}
 
-      {/* Results */}
       {routes.length > 0 && (
         <Box>
           <Typography variant="h5" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -306,7 +287,6 @@ const RoutesPage = () => {
         </Box>
       )}
 
-      {/* No results message */}
       {!loading && routes.length === 0 && searchParams.origin && searchParams.destination && !error && (
         <Box sx={{ textAlign: 'center', py: 4 }}>
           <Typography variant="h6" color="text.secondary">
